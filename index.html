@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        form{
+            width: 800px;
+            background-color: rgb(187, 255, 0);
+        }
+
+       .datosPersonales{
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+       }
+
+       .conjunto{
+            display: flex;
+            flex-direction: column;
+            width: 48%;
+       }
+
+       .selecciones{
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+       }
+
+       
+       
+    </style>
+
+</head>
+<body>
+    <form action="">
+        <h3>Integrando Componentes</h3>
+        <div class="datosPersonales">
+            <div class="conjunto">
+                <label for="nombre">Nombre</label>
+                <input type="text" placeholder="Tu nombre" name="nombre" id="nombre">
+            </div>
+
+            <div class="conjunto">
+                <label for="correp">Email</label>
+                <input type="email" placeholder="correo@ejemplo.com" name="correo" class="texto">
+            </div>
+
+            <div class="conjunto">
+                <label for="contraseña">Contraseña</label>
+                <input type="password" name="contraseña" class="texto">
+            </div>
+
+            <div class="conjunto">
+                <label for="fecha">Fecha</label>
+                <input type="date" name="fecha" class="texto" value="dd/mm/aaaa">
+            </div>
+        </div>
+
+        <div class="selecciones">
+            <div class="conjunto">
+                <label for="opcion">Selecciona opción</label>
+                <select name="opciones" id="opciones">
+                    <option value="opcion">OPCION 1</option>
+                    <option value="opcion">OPCION 2</option>
+                    <option value="opcion">OPCION 3</option>
+                </select>
+            </div>
+            <div class="conjunto">
+                <label for="colorFavorito">Color favorito</label>
+                <input type="color" name="colorFavorito" id="colorFavorito">
+            </div>
+            <div class="conjunto">
+                <label for="preferencia">Preferencias</label>
+                <label for="email"><input type="checkbox" name="preferencia" id="email">Email</label>
+                <label for="sms"><input type="checkbox" name="preferencia" id="sms">SMS</label>
+            </div>
+            <div class="conjunto">
+                <label for="plan">Plan</label>
+                <label for="free"><input type="radio" name="plan" id="free">Free</label>
+                <label for="pro"><input type="radio" name="plan" id="pro">Pro</label>
+            </div>
+        </div>
+
+        <div class="resto">
+            <div class="conjunto">
+                <label for="comentario">Comentarios</label>
+                <input type="textarea" name="comentario" id="comentario">
+            </div>
+            <div class="conjunto">
+                <label for="archivo">Archivo</label>
+                <input type="file" value="Seleccionar Archivo" name="archivo">
+            </div>
+        </div>
+
+        <div class="botones">
+            <input type="reset" value="Limpiar" name="limpiar">
+            <input type="submit" value="Enviar" name="enviar">
+        </div>
+    </form>
+</body>
+</html>
