@@ -5,29 +5,109 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
     <style>
-        form{
-            width: 800px;
-            background-color: rgb(187, 255, 0);
+        /*SELECCIONO TODOS LOS ELEMENTOS PARA QUE TENGAN UNA MISMA FUENTE*/
+        *{
+            font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+        }
+        /*ACOMODO EL TITULO (ESTA FUERA DE LOS DIV)*/
+        h3{
+            padding-left: 8px;
+            padding-top: 40px;
+            
         }
 
+        form{
+            width: 800px;
+            background-color: rgb(125, 196, 67);
+            border-radius: 20px;
+        }
+
+        /*DIV QUE CONTIENE NOMBRE, EMAIL, CONTRASEÑA Y FECHA*/
        .datosPersonales{
             display: flex;
             flex-wrap: wrap;
             justify-content: space-around;
        }
 
+       /*DIV QUE CONTIENE CADA LABEL CON SUS RESPECTIVOS INPUTS*/
        .conjunto{
             display: flex;
             flex-direction: column;
             width: 48%;
+            margin-bottom: 10px;
        }
 
+       /*DIV QUE CONTIENE LAS SELECCIONES SELECCIONA OPCION, COLOR FAV. ,PREFERENCIAS Y PLAN*/
        .selecciones{
             display: flex;
             flex-wrap: wrap;
             justify-content: space-around;
        }
 
+       /*DIV QUE ME PERMITE MODIFICAR SOLO PREFERENCIAS Y PLAN (YA QUE TIENEN UNA DISTRIBUCION DIFERENTES DE ELEMENTOS)*/
+       .conjunto.seleccion{
+            flex-direction: row;
+            flex-wrap: wrap;
+       }
+
+       /*NECESITO QUE LOS CHECKBOX Y RADIOS ESTEN DEBAJO DE LOS LABEL*/
+       #labelPrefer, #labelPlan{
+            width: 100%;
+       }
+
+       /*DIV QUE CONTIENE COMENTARIOS Y ARCHIVO*/
+       .resto{
+            display: flex;
+            flex-direction: column;
+            
+            padding-left: 4px;
+       }
+
+       /*ME PERMITE USAR TODO EL ANCHO DEL FORM (YA QUE LOS DIV CONJUNTO ESTAN DIFINIDOS CON OTRO ANCHO)*/
+       .conjunto.resto{
+            width: 98%;
+       }
+
+       /*DIV QUE CONTIENE LOS BOTONES LIMPIAR Y ENVIAR (RESET Y SUBMIT)*/
+       .botones{
+            display: flex;
+            justify-content: flex-end;
+            
+            padding: 10px;
+       }
+
+       /*DISEÑO DE LOS BOTONES*/
+       .botones input{
+            margin-left: 10px;
+            padding: 8px;
+            border-radius: 10px;
+       }
+
+       /*DISEÑO EXCLUSIVO DEL BOTON LIMPIAR*/
+       #limpiar{
+        background-color: white;
+        
+        border: solid white;
+       }
+
+       /*DISEÑO EXCLUSIVO DEL BOTON ENVIAR*/
+       #enviar{
+        background-color: rgb(73, 158, 255);
+        color: white;
+        border: solid rgb(73, 158, 255);
+       }
+
+       /*DISEÑO DE LOS INPUTS (REDONDEADOS)*/
+       input, textarea , select{
+            border-radius: 10px;
+            border: solid white;
+       }
+
+       /*APUNTA AL INPUT FILE (SOLO PARA ESTILIZAR EL BORDE)*/
+       .resto input {
+        padding: 5px;
+        border: 1px dashed white;
+       }
        
        
     </style>
@@ -71,32 +151,32 @@
                 <label for="colorFavorito">Color favorito</label>
                 <input type="color" name="colorFavorito" id="colorFavorito">
             </div>
-            <div class="conjunto">
-                <label for="preferencia">Preferencias</label>
+            <div class="conjunto seleccion">
+                <label for="preferencia" id="labelPrefer">Preferencias</label>
                 <label for="email"><input type="checkbox" name="preferencia" id="email">Email</label>
                 <label for="sms"><input type="checkbox" name="preferencia" id="sms">SMS</label>
             </div>
-            <div class="conjunto">
-                <label for="plan">Plan</label>
+            <div class="conjunto seleccion">
+                <label for="plan" id="labelPlan">Plan</label>
                 <label for="free"><input type="radio" name="plan" id="free">Free</label>
                 <label for="pro"><input type="radio" name="plan" id="pro">Pro</label>
             </div>
         </div>
 
         <div class="resto">
-            <div class="conjunto">
+            <div class="conjunto resto">
                 <label for="comentario">Comentarios</label>
-                <input type="textarea" name="comentario" id="comentario">
+                <textarea name="comentario" id="comentario"></textarea>
             </div>
-            <div class="conjunto">
+            <div class="conjunto resto">
                 <label for="archivo">Archivo</label>
-                <input type="file" value="Seleccionar Archivo" name="archivo">
+                <input type="file" name="archivo">
             </div>
         </div>
 
         <div class="botones">
-            <input type="reset" value="Limpiar" name="limpiar">
-            <input type="submit" value="Enviar" name="enviar">
+            <input type="reset" value="Limpiar" name="limpiar" id="limpiar">
+            <input type="submit" value="Enviar" name="enviar" id="enviar">
         </div>
     </form>
 </body>
